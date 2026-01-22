@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Love ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:#ffe6f0;
+  text-align:center;
+  overflow:hidden;
+}
+.page{display:none;padding:20px;min-height:100vh}
+.page.active{display:block}
+
+h1,h2,p{color:#d63384}
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  background:#ff69b4;
+  color:#fff;
+  font-size:18px;
+  margin:10px;
+  cursor:pointer;
+}
+
+input{
+  padding:12px;
+  width:80%;
+  max-width:300px;
+  border-radius:20px;
+  border:1px solid #ccc;
+  margin:10px 0;
+}
+
+.hearts span{
+  position:absolute;
+  bottom:-20px;
+  font-size:20px;
+  animation:float 8s linear infinite;
+  color:#ff4d6d;
+}
+@keyframes float{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(-100vh);opacity:0}
+}
+
+.gifts{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.gift{
+  width:90px;
+  height:90px;
+  background:#ffb6c1;
+  border-radius:15px;
+  position:relative;
+  cursor:pointer;
+}
+.gift:before{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:15px;
+  background:#ff69b4;
+  top:40%;
+}
+.gift:after{
+  content:"🎀";
+  font-size:30px;
+  position:absolute;
+  top:-15px;
+  left:30px;
+}
+
+.back{
+  position:absolute;
+  top:15px;
+  left:15px;
+  font-size:22px;
+  cursor:pointer;
+}
+
+.kiss-bg{
+  background:url("https://i.imgur.com/fN9Y4Yp.png");
+  background-size:100px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating hearts -->
+<div class="hearts">
+  <span style="left:10%">❤️</span>
+  <span style="left:30%">💖</span>
+  <span style="left:50%">💘</span>
+  <span style="left:70%">💕</span>
+  <span style="left:90%">💞</span>
+</div>
+
+<!-- NETLIFY FORM -->
+<form name="anniversaryForm" data-netlify="true" hidden>
+  <input name="answer1">
+  <input name="answer2">
+  <input name="answer3">
+</form>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+  <h1>Enter Your Name 💕</h1>
+  <input id="username" placeholder="Your Name">
+  <br>
+  <button onclick="start()">Start 💖</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+  <h1>Happy Anniversary My Love 💍💖</h1>
+  <p>Do you love me Janu 😘</p>
+  <button onclick="go(3)">Yes 💋</button>
+  <button id="noBtn">No 🙈</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+  <h2>Choose Your Gift 🎁</h2>
+  <div class="gifts">
+    <div class="gift" onclick="go(4)"></div>
+    <div class="gift" onclick="go(5)"></div>
+    <div class="gift" onclick="go(6)"></div>
+  </div>
+</div>
+
+<!-- GIFT 1 -->
+<div class="page" id="p4">
+  <div class="back" onclick="go(3)">⬅</div>
+  <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" width="200">
+  <p>
+    Happy Anniversary my wifey jii 💖🐼  
+    <br><br>
+    We started with a simple hello, and somehow it turned into a lifetime of us.  
+    Every laugh, every fight, every silent moment brought us closer.  
+    You are my favorite chapter, and I never want this story to end.
+  </p>
+</div>
+
+<!-- GIFT 2 -->
+<div class="page" id="p5">
+  <div class="back" onclick="go(3)">⬅</div>
+  <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" width="200">
+  <p>
+    tera sath milne se har khushi mukammal hui ❤️  
+    <br><br>
+    aapka sath pa kr meri har dua kabul hui  
+    <br><br>
+    aapke bina sab kuch adhura sa lagta hai meri jaan 💞
+  </p>
+</div>
+
+<!-- GIFT 3 -->
+<div class="page kiss-bg" id="p6">
+  <p style="font-size:22px;font-weight:bold">
+    One heart. One soul. One forever — with you 💖
+  </p>
+  <p onclick="go(7)" style="text-decoration:underline;cursor:pointer">
+    abhi toh aur aage baaki meri jaan 💋
+  </p>
+</div>
+
+<!-- QUESTIONS -->
+<div class="page" id="p7">
+  <h2>First time dekha tbh kesa laga 💭</h2>
+  <input id="a1">
+  <button onclick="nextQ()">Next</button>
+</div>
+
+<div class="page" id="p8">
+  <h2>Sabse acha mujhme kya lagta hai 💕</h2>
+  <input id="a2">
+  <button onclick="nextQ2()">Next</button>
+</div>
+
+<div class="page" id="p9">
+  <h2>How was my gift? Do you like it 💖</h2>
+  <input id="a3">
+  <button onclick="finish()">Submit</button>
+</div>
+
+<div class="page" id="p10">
+  <h1>Thank You ❤️</h1>
+  <h2>Happy Anniversary Lugai jii 💍💖</h2>
+</div>
+
+<script>
+const pages=document.querySelectorAll('.page');
+function go(n){
+  pages.forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+}
+
+function start(){
+  const name=document.getElementById('username').value;
+  if(!name){alert("Please enter name");return;}
+  go(2);
+}
+
+document.getElementById("noBtn").onmouseover=()=>{
+  document.getElementById("noBtn").style.position="absolute";
+  document.getElementById("noBtn").style.left=Math.random()*70+"%";
+  document.getElementById("noBtn").style.top=Math.random()*70+"%";
+}
+
+function nextQ(){go(8)}
+function nextQ2(){go(9)}
+
+function finish(){
+  const data = new FormData();
+
+  data.append("form-name", "anniversaryForm");
+  data.append("answer1", document.getElementById("a1").value);
+  data.append("answer2", document.getElementById("a2").value);
+  data.append("answer3", document.getElementById("a3").value);
+
+  fetch("/", {
+    method: "POST",
+    body: data
+  })
+  .then(() => {
+    go(10);   // ✅ LAST PAGE OPENS PROPERLY
+  })
+  .catch(() => {
+    go(10);   // ✅ even if network fails, user sees final page
+  });
+}
+
+</script>
+
+</body>
+</html>
